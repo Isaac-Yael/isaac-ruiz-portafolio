@@ -74,7 +74,7 @@ export function BrandingSection() {
         }}
       />
 
-      <SectionHeader kicker={t.branding.kicker} heading={t.branding.heading} intro={t.branding.intro} />
+      <SectionHeader heading={t.branding.heading} intro={t.branding.intro} />
 
       {/* Selector de marcas */}
       <div
@@ -143,9 +143,6 @@ export function BrandingSection() {
               </p>
             </div>
 
-            <p className="text-white/65 font-light leading-relaxed" style={{ fontSize: 'clamp(0.85rem, 1.3vw, 0.95rem)' }}>
-              {brand.description[lang]}
-            </p>
 
             <div>
               <p className="text-[11px] uppercase tracking-[0.25em] text-white/45 font-light mb-2">
@@ -163,21 +160,6 @@ export function BrandingSection() {
               </ul>
             </div>
 
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.25em] text-white/45 font-light mb-2">
-                {t.branding.scope}
-              </p>
-              <ul className="flex flex-wrap gap-2">
-                {brand.disciplines.map((d) => (
-                  <li
-                    key={d.en}
-                    className="text-xs uppercase tracking-widest font-light text-white/80 px-3 py-1.5 rounded-full border border-white/15 bg-white/[0.03]"
-                  >
-                    {d[lang]}
-                  </li>
-                ))}
-              </ul>
-            </div>
           </aside>
 
           {/* Secciones del book */}
@@ -205,9 +187,6 @@ export function BrandingSection() {
                       decoding="async"
                       className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.02]"
                     />
-                    <span className="absolute left-3 bottom-3 text-[11px] uppercase tracking-widest font-light text-white bg-black/55 backdrop-blur-sm rounded-full px-3 py-1.5 opacity-90 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
-                      {slice.label[lang]}
-                    </span>
                   </motion.button>
                 ))}
               </div>

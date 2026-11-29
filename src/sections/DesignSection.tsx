@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { designGroups } from '../data/design'
 import { Lightbox } from '../components/Lightbox'
@@ -6,11 +6,56 @@ import { SectionHeader } from '../components/SectionHeader'
 import { useLanguage } from '../i18n/LanguageContext'
 import { imgUrl } from '../utils/imgUrl'
 
+/** Reparte las piezas en N columnas, siempre a la columna más corta (conserva el orden). */
+function balance<T extends { w: number; h: number }>(items: T[], cols: number) {
+  const out: { item: T; index: number }[][] = Array.from({ length: cols }, () => [])
+  const heights = Array(cols).fill(0)
+  items.forEach((item, index) => {
+    const c = heights.indexOf(Math.min(...heights))
+    out[c].push({ item, index })
+    heights[c] += item.h / item.w
+  })
+  return out
+}
+
+function useColumns() {
+  const get = () =>
+    typeof window === 'undefined'
+      ? 2
+      : window.matchMedia('(min-width: 1024px)').matches
+        ? 4
+        : window.matchMedia('(min-width: 768px)').matches
+          ? 3
+          : 2
+  const [cols, setCols] = useState(get)
+  useEffect(() => {
+    const queries = [window.matchMedia('(min-width: 1024px)'), window.matchMedia('(min-width: 768px)')]
+    const on = () => setCols(get())
+    queries.forEach((q) => q.addEventListener('change', on))
+    return () => queries.forEach((q) => q.removeEventListener('change', on))
+  }, [])
+  return cols
+}
+
 export function DesignSection() {
   const { t, lang } = useLanguage()
-  const [open, setOpen] = useState<{ group: string; index: number } | null>(null)
+  const cols = useColumns()
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
-  const openGroup = designGroups.find((g) => g.id === open?.group)
+  // Todas las piezas juntas, intercalando clientes para que se vea variado
+  const pieces = useMemo(() => {
+    const queues = designGroups.map((g) => g.pieces.map((p) => ({ ...p, client: g.clients })))
+    const mixed: ((typeof queues)[number][number])[] = []
+    while (queues.some((q) => q.length)) {
+      for (const q of queues) {
+        const next = q.shift()
+        if (next) mixed.push(next)
+      }
+    }
+    return mixed
+  }, [])
+
+  const columns = useMemo(() => balance(pieces, cols), [pieces, cols])
 
   return (
     <section
@@ -29,83 +74,47 @@ export function DesignSection() {
         }}
       />
 
-      <SectionHeader kicker={t.design.kicker} heading={t.design.heading} intro={t.design.intro} />
+      <SectionHeader heading={t.design.heading} />
 
-      <div className="relative z-10 flex flex-col gap-14 md:gap-20">
-        {designGroups.map((group) => {
-          const cols =
-            group.pieces.length === 2
-              ? 'grid-cols-2 max-w-3xl'
-              : group.pieces.length === 3
-                ? 'grid-cols-2 md:grid-cols-3 max-w-5xl'
-                : 'grid-cols-2 lg:grid-cols-4'
-          return (
-            <div key={group.id}>
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
+      <div className="relative z-10 grid gap-3 md:gap-4 items-start" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+        {columns.map((col, ci) => (
+          <div key={ci} className="flex flex-col gap-3 md:gap-4">
+            {col.map(({ item, index }) => (
+              <motion.button
+                key={item.file}
+                type="button"
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, margin: '60px' }}
                 transition={{ duration: 0.5 }}
-                className="flex flex-col md:flex-row md:items-end md:justify-between gap-2 mb-5 pb-4 border-b border-white/10"
+                onClick={() => setLightboxIndex(index)}
+                aria-label={`${item.client} — ${item.title[lang]}`}
+                className="group relative block overflow-hidden rounded-2xl bg-white/5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
               >
-                <div>
-                  <p className="text-xs uppercase tracking-[0.3em] text-white/55 font-light mb-1.5">
-                    {group.industry[lang]}
-                  </p>
-                  <h3
-                    className="font-bold uppercase text-white leading-none tracking-tight"
-                    style={{ fontSize: 'clamp(1.3rem, 2.8vw, 2.2rem)' }}
-                  >
-                    {group.clients}
-                  </h3>
-                </div>
-                <p className="text-white/55 font-light text-sm leading-relaxed md:max-w-sm md:text-right">
-                  {group.description[lang]}
-                </p>
-              </motion.div>
-
-              <div className={`grid gap-3 md:gap-4 ${cols}`}>
-                {group.pieces.map((piece, i) => (
-                  <motion.button
-                    key={piece.file}
-                    type="button"
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '60px' }}
-                    transition={{ duration: 0.5, delay: Math.min(i * 0.07, 0.3) }}
-                    onClick={() => setOpen({ group: group.id, index: i })}
-                    aria-label={`${group.clients} — ${piece.title[lang]}`}
-                    className="group relative block overflow-hidden rounded-2xl bg-white/5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-                  >
-                    <img
-                      src={imgUrl(`design/${piece.file}`)}
-                      alt={`${group.clients} — ${piece.title[lang]}`}
-                      width={piece.w}
-                      height={piece.h}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                    <span className="absolute inset-x-0 bottom-0 p-3 text-[11px] uppercase tracking-widest font-light text-white bg-gradient-to-t from-black/80 to-transparent md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 transition-all duration-300">
-                      {piece.title[lang]}
-                    </span>
-                  </motion.button>
-                ))}
-              </div>
-            </div>
-          )
-        })}
+                <img
+                  src={imgUrl(`design/${item.file}`)}
+                  alt={`${item.client} — ${item.title[lang]}`}
+                  width={item.w}
+                  height={item.h}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </motion.button>
+            ))}
+          </div>
+        ))}
       </div>
 
       <AnimatePresence>
-        {open && openGroup && (
+        {lightboxIndex !== null && (
           <Lightbox
-            photos={openGroup.pieces.map((p) => ({
+            photos={pieces.map((p) => ({
               src: imgUrl(`design/${p.file}`),
-              alt: `${openGroup.clients} — ${p.title[lang]}`,
+              alt: `${p.client} — ${p.title[lang]}`,
             }))}
-            initialIndex={open.index}
-            onClose={() => setOpen(null)}
+            initialIndex={lightboxIndex}
+            onClose={() => setLightboxIndex(null)}
           />
         )}
       </AnimatePresence>

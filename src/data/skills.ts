@@ -26,7 +26,7 @@ export const skillCategories: SkillCategory[] = [
     tools: [
       { name: 'Higgsfield', logo: 'logos/higgsfield.svg', level: 95, color: '#C4B5FD' },
       { name: 'Claude', logo: 'logos/claude.svg', level: 95, color: '#D97757' },
-      { name: 'ChatGPT', logo: 'logos/chatgpt.svg', level: 90, color: '#10A37F' },
+      { name: 'ChatGPT', logo: 'logos/chatgpt.svg', level: 80, color: '#10A37F' },
     ],
   },
   {

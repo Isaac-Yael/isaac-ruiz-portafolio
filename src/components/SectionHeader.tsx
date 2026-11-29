@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { GradientLine } from './GradientLine'
 
 interface SectionHeaderProps {
-  kicker: string
+  kicker?: string
   heading: string
   intro?: string
 }
@@ -10,14 +10,9 @@ interface SectionHeaderProps {
 export function SectionHeader({ kicker, heading, intro }: SectionHeaderProps) {
   return (
     <div className="relative z-10 mb-10 md:mb-14 max-w-3xl">
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        className="text-xs uppercase tracking-[0.3em] text-white/55 font-light mb-3"
-      >
-        {kicker}
-      </motion.p>
+      {kicker && (
+        <p className="text-xs uppercase tracking-[0.3em] text-white/55 font-light mb-3">{kicker}</p>
+      )}
       <motion.h2
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}

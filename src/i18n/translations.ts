@@ -106,7 +106,7 @@ export const translations: Record<Lang, TranslationShape> = {
       kicker: 'Corporate identity',
       heading: 'Branding',
       intro:
-        'Complete brand systems for businesses: logo, color, typography and real-world applications. Pick a brand to explore its book.',
+        'Select a brand to view its book below.',
       viewLarge: 'View larger',
       brandsLabel: 'Brands',
       palette: 'Palette',
@@ -195,7 +195,7 @@ export const translations: Record<Lang, TranslationShape> = {
       kicker: 'Identidad corporativa',
       heading: 'Branding',
       intro:
-        'Sistemas de marca completos para empresas: logo, color, tipografía y aplicaciones reales. Elige una marca para explorar su book.',
+        'Selecciona una marca para ver su book abajo.',
       viewLarge: 'Ver en grande',
       brandsLabel: 'Marcas',
       palette: 'Paleta',

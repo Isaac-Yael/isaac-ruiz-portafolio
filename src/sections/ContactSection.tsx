@@ -45,14 +45,6 @@ export function ContactSection() {
 
       <div className="relative z-10 max-w-3xl">
         {/* Label */}
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-xs uppercase tracking-[0.3em] text-white/55 font-light mb-4"
-        >
-          {t.contact.kicker}
-        </motion.p>
 
         {/* Heading */}
         <motion.h2

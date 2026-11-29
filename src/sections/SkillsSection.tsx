@@ -79,7 +79,7 @@ export function SkillsSection() {
 
       {/* Encabezado compacto + resultado */}
       <div className="relative z-10 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end mb-10 md:mb-12">
-        <SectionHeader kicker={skills.kicker} heading={skills.heading} intro={skills.intro} />
+        <SectionHeader heading={skills.heading} intro={skills.intro} />
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
