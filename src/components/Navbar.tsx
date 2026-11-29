@@ -19,7 +19,9 @@ export function Navbar() {
   const navLinks = [
     { label: t.nav.photo, href: '#fotografia' },
     { label: t.nav.video, href: '#video' },
+    { label: t.nav.branding, href: '#branding' },
     { label: t.nav.about, href: '#about' },
+    { label: t.nav.skills, href: '#skills' },
     { label: t.nav.contact, href: '#contacto' },
   ]
 
@@ -44,12 +46,12 @@ export function Navbar() {
           </a>
 
           {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-8 lg:gap-12">
+          <div className="hidden md:flex items-center gap-5 lg:gap-10">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm lg:text-base font-light uppercase tracking-widest text-white/50 hover:text-white transition-colors duration-200"
+                className="text-xs lg:text-base font-light uppercase tracking-wider lg:tracking-widest text-white/50 hover:text-white transition-colors duration-200"
               >
                 {link.label}
               </a>

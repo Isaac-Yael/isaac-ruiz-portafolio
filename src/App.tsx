@@ -2,7 +2,10 @@ import { Navbar } from './components/Navbar'
 import { HeroSection } from './sections/HeroSection'
 import { GallerySection } from './sections/GallerySection'
 import { VideoSection } from './sections/VideoSection'
+import { BrandingSection } from './sections/BrandingSection'
+import { DesignSection } from './sections/DesignSection'
 import { AboutSection } from './sections/AboutSection'
+import { SkillsSection } from './sections/SkillsSection'
 import { ServicesSection } from './sections/ServicesSection'
 import { ContactSection } from './sections/ContactSection'
 import { Footer } from './sections/Footer'
@@ -44,7 +47,10 @@ export default function App() {
       <HeroSection />
       <GallerySection />
       <VideoSection />
+      <BrandingSection />
+      <DesignSection />
       <AboutSection />
+      <SkillsSection />
       <ServicesSection />
       <ContactSection />
       <Footer />

@@ -8,7 +8,7 @@
 export type Lang = 'en' | 'es'
 
 export interface TranslationShape {
-  nav: { photo: string; video: string; about: string; contact: string }
+  nav: { photo: string; video: string; branding: string; about: string; skills: string; contact: string }
   hero: {
     kicker: string
     titleLine1: string
@@ -23,6 +23,32 @@ export interface TranslationShape {
     kicker: string
     paragraphs: string[]
     stats: { value: string; label: string }[]
+  }
+  branding: {
+    kicker: string
+    heading: string
+    intro: string
+    viewLarge: string
+    brandsLabel: string
+    palette: string
+    scope: string
+  }
+  design: {
+    kicker: string
+    heading: string
+    intro: string
+  }
+  skills: {
+    kicker: string
+    heading: string
+    intro: string
+    results: {
+      from: string
+      to: string
+      label: string
+      detail: string
+    }
+    groups: { name: string; description: string; tools: string[] }[]
   }
   services: {
     kicker: string
@@ -57,7 +83,9 @@ export const translations: Record<Lang, TranslationShape> = {
     nav: {
       photo: 'Photography',
       video: 'Video',
+      branding: 'Branding',
       about: 'About',
+      skills: 'Skills',
       contact: 'Contact',
     },
     hero: {
@@ -81,6 +109,60 @@ export const translations: Record<Lang, TranslationShape> = {
         { value: '8+', label: 'Years of experience' },
         { value: 'UNAM', label: 'Design & Visual Communication' },
         { value: 'BCN', label: 'Barcelona, Spain' },
+      ],
+    },
+    branding: {
+      kicker: 'Corporate identity',
+      heading: 'Branding',
+      intro:
+        'Complete brand systems for businesses: logo, color, typography and real-world applications. Pick a brand to explore its book.',
+      viewLarge: 'View larger',
+      brandsLabel: 'Brands',
+      palette: 'Palette',
+      scope: 'Scope',
+    },
+    design: {
+      kicker: 'Social media',
+      heading: 'Graphic Design',
+      intro:
+        'Posts and covers designed for social feeds, organized by client and industry.',
+    },
+    skills: {
+      kicker: 'Tools & AI',
+      heading: 'Skills',
+      intro:
+        'I combine professional creative software with generative AI and automation to produce faster, scale content and grow social accounts with measurable results.',
+      results: {
+        from: '0',
+        to: '150K+',
+        label: 'Followers per account',
+        detail: 'Two social media accounts, each grown from zero to over 150K followers.',
+      },
+      groups: [
+        {
+          name: 'Generative AI for Creation',
+          description:
+            'Professional use of AI to create and edit video, audio and images — from concept to final piece.',
+          tools: ['Higgsfield', 'ChatGPT', 'Claude'],
+        },
+        {
+          name: 'Video & Motion',
+          description:
+            'Editing, motion graphics and delivery for social media and high-quality formats.',
+          tools: ['CapCut Pro', 'After Effects', 'Media Encoder'],
+        },
+        {
+          name: 'Photo & Design',
+          description:
+            'Retouching, color grading and visual design for photography, branding and digital content.',
+          tools: ['Photoshop', 'Illustrator', 'Lightroom'],
+        },
+        {
+          name: 'Social Media & Automation',
+          description:
+            'Account and multi-account management with automated workflows through Claude MCP and Metricool: planning, scheduling and analytics.',
+          tools: ['Claude MCP', 'Metricool', 'Multi-account'],
+        },
       ],
     },
     services: {
@@ -146,7 +228,9 @@ export const translations: Record<Lang, TranslationShape> = {
     nav: {
       photo: 'Fotografía',
       video: 'Video',
+      branding: 'Branding',
       about: 'About',
+      skills: 'Habilidades',
       contact: 'Contacto',
     },
     hero: {
@@ -170,6 +254,60 @@ export const translations: Record<Lang, TranslationShape> = {
         { value: '8+', label: 'Años de experiencia' },
         { value: 'UNAM', label: 'Diseño y Comunicación Visual' },
         { value: 'BCN', label: 'Barcelona, España' },
+      ],
+    },
+    branding: {
+      kicker: 'Identidad corporativa',
+      heading: 'Branding',
+      intro:
+        'Sistemas de marca completos para empresas: logo, color, tipografía y aplicaciones reales. Elige una marca para explorar su book.',
+      viewLarge: 'Ver en grande',
+      brandsLabel: 'Marcas',
+      palette: 'Paleta',
+      scope: 'Alcance',
+    },
+    design: {
+      kicker: 'Redes sociales',
+      heading: 'Diseño Gráfico',
+      intro:
+        'Posts y portadas diseñados para el feed, organizados por cliente e industria.',
+    },
+    skills: {
+      kicker: 'Herramientas & IA',
+      heading: 'Habilidades',
+      intro:
+        'Combino software creativo profesional con inteligencia artificial generativa y automatización para producir más rápido, escalar contenido y hacer crecer cuentas con resultados medibles.',
+      results: {
+        from: '0',
+        to: '150K+',
+        label: 'Seguidores por cuenta',
+        detail: 'Dos cuentas de redes sociales, cada una llevada de cero a más de 150 mil seguidores.',
+      },
+      groups: [
+        {
+          name: 'IA Generativa para Creación',
+          description:
+            'Uso profesional de IA para crear y editar video, audio e imágenes — del concepto a la pieza final.',
+          tools: ['Higgsfield', 'ChatGPT', 'Claude'],
+        },
+        {
+          name: 'Video & Motion',
+          description:
+            'Edición, motion graphics y exportación para redes sociales y formatos de alta calidad.',
+          tools: ['CapCut Pro', 'After Effects', 'Media Encoder'],
+        },
+        {
+          name: 'Foto & Diseño',
+          description:
+            'Retoque, colorización y diseño visual para fotografía, branding y contenido digital.',
+          tools: ['Photoshop', 'Illustrator', 'Lightroom'],
+        },
+        {
+          name: 'Redes Sociales & Automatización',
+          description:
+            'Manejo de cuentas y multicuentas con flujos automatizados mediante Claude MCP y Metricool: planificación, programación y analítica.',
+          tools: ['Claude MCP', 'Metricool', 'Multicuenta'],
+        },
       ],
     },
     services: {
