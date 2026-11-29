@@ -1,21 +1,74 @@
 import { motion } from 'framer-motion'
-import { GradientLine } from '../components/GradientLine'
+import { skillCategories, type Tool } from '../data/skills'
+import { SectionHeader } from '../components/SectionHeader'
 import { useLanguage } from '../i18n/LanguageContext'
+import { imgUrl } from '../utils/imgUrl'
+
+function ToolMeter({ tool, index }: { tool: Tool; index: number }) {
+  const { t } = useLanguage()
+  const levelLabel =
+    tool.level >= 90 ? t.skills.levels.expert : tool.level >= 80 ? t.skills.levels.advanced : t.skills.levels.proficient
+
+  return (
+    <li className="flex items-center gap-3 md:gap-4">
+      <img
+        src={imgUrl(tool.logo)}
+        alt=""
+        width={40}
+        height={40}
+        loading="lazy"
+        className="w-10 h-10 rounded-[10px] flex-shrink-0"
+      />
+      <div className="flex-1 min-w-0">
+        <div className="flex items-baseline justify-between gap-2 mb-1.5">
+          <span className="text-white font-medium text-sm uppercase tracking-wider truncate">{tool.name}</span>
+          <span className="text-[11px] font-light uppercase tracking-widest text-white/50 flex-shrink-0">
+            {levelLabel} · <span className="text-white/85 font-medium">{tool.level}%</span>
+          </span>
+        </div>
+        <div
+          role="meter"
+          aria-label={tool.name}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={tool.level}
+          className="relative h-2 rounded-full bg-white/10 overflow-hidden"
+        >
+          <motion.div
+            initial={{ width: 0 }}
+            whileInView={{ width: `${tool.level}%` }}
+            viewport={{ once: true, margin: '-20px' }}
+            transition={{ duration: 1.1, delay: 0.1 + index * 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="h-full rounded-full"
+            style={{
+              background: `linear-gradient(90deg, ${tool.color}66 0%, ${tool.color} 100%)`,
+              boxShadow: `0 0 10px ${tool.color}88`,
+            }}
+          />
+          {/* marcas del medidor */}
+          {[25, 50, 75].map((p) => (
+            <span key={p} className="absolute top-0 bottom-0 w-px bg-black/40" style={{ left: `${p}%` }} />
+          ))}
+        </div>
+      </div>
+    </li>
+  )
+}
 
 export function SkillsSection() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const { skills } = t
 
   return (
     <section
       id="skills"
-      className="relative px-4 sm:px-8 md:px-12 lg:px-20 py-12 md:py-32 overflow-hidden"
+      className="relative px-4 sm:px-8 md:px-12 lg:px-20 py-12 md:py-24 overflow-hidden"
+      style={{ background: '#0A0918' }}
     >
-      {/* Glow */}
       <div
         className="absolute pointer-events-none"
         style={{
-          top: '10%',
+          top: '5%',
           left: '-8%',
           width: '45%',
           height: '55%',
@@ -24,125 +77,51 @@ export function SkillsSection() {
         }}
       />
 
-      {/* Header */}
-      <div className="relative z-10 mb-10 md:mb-14 max-w-3xl">
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-xs uppercase tracking-[0.3em] text-white/55 font-light mb-3"
-        >
-          {skills.kicker}
-        </motion.p>
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="font-bold uppercase text-white leading-none tracking-tight"
-          style={{ fontSize: 'clamp(2rem, 5vw, 5rem)' }}
-        >
-          {skills.heading}
-        </motion.h2>
+      {/* Encabezado compacto + resultado */}
+      <div className="relative z-10 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end mb-10 md:mb-12">
+        <SectionHeader kicker={skills.kicker} heading={skills.heading} intro={skills.intro} />
         <motion.div
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.15 }}
-          style={{ originX: 0 }}
-          className="mt-3 mb-6 max-w-[160px]"
-        >
-          <GradientLine thickness={2} />
-        </motion.div>
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-white/65 font-light leading-relaxed"
-          style={{ fontSize: 'clamp(0.85rem, 1.3vw, 0.98rem)' }}
+          transition={{ duration: 0.7 }}
+          className="flex items-end gap-4 pb-1 lg:mb-14"
         >
-          {skills.intro}
-        </motion.p>
+          <div className="flex items-baseline gap-2 md:gap-3">
+            <span className="font-bold text-white/30 leading-none" style={{ fontSize: 'clamp(1.6rem, 4vw, 2.6rem)' }}>
+              {skills.results.from}
+            </span>
+            <span className="text-white/30 text-lg" aria-hidden="true">→</span>
+            <span className="font-bold text-white leading-none" style={{ fontSize: 'clamp(2.6rem, 8vw, 5rem)' }}>
+              {skills.results.to}
+            </span>
+          </div>
+          <div className="flex flex-col gap-0.5 pb-1 max-w-[190px]">
+            <span className="text-[11px] uppercase tracking-[0.25em] text-white/55 font-light">
+              {skills.results.label}
+            </span>
+            <p className="text-white/45 font-light leading-snug text-xs">{skills.results.detail}</p>
+          </div>
+        </motion.div>
       </div>
 
-      {/* Results highlight */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
-        className="relative z-10 max-w-4xl mb-10 md:mb-14 flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-10 pb-8 border-b border-white/10"
-      >
-        <div className="flex items-baseline gap-3 md:gap-5">
-          <span
-            className="font-bold text-white/30 leading-none"
-            style={{ fontSize: 'clamp(2rem, 6vw, 4.5rem)' }}
-          >
-            {skills.results.from}
-          </span>
-          <span className="text-white/30 text-xl md:text-3xl" aria-hidden="true">
-            →
-          </span>
-          <span
-            className="font-bold text-white leading-none"
-            style={{ fontSize: 'clamp(3rem, 10vw, 7.5rem)' }}
-          >
-            {skills.results.to}
-          </span>
-        </div>
-        <div className="flex flex-col gap-1 sm:pb-2 max-w-xs">
-          <span className="text-xs uppercase tracking-[0.3em] text-white/55 font-light">
-            {skills.results.label}
-          </span>
-          <p className="text-white/55 font-light leading-relaxed text-sm">
-            {skills.results.detail}
-          </p>
-        </div>
-      </motion.div>
-
-      {/* Groups */}
-      <div className="relative z-10 max-w-4xl">
-        {skills.groups.map((group, i) => (
+      {/* Categorías con medidores */}
+      <div className="relative z-10 grid gap-3 md:gap-4 md:grid-cols-2">
+        {skillCategories.map((cat, ci) => (
           <motion.div
-            key={group.name}
-            initial={{ opacity: 0, y: 20 }}
+            key={cat.id}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.07 }}
-            className="flex items-start gap-5 md:gap-8 py-7 md:py-9 border-b border-white/8 group"
+            viewport={{ once: true, margin: '40px' }}
+            transition={{ duration: 0.5, delay: (ci % 2) * 0.08 }}
+            className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 md:p-6"
           >
-            <span
-              className="font-bold text-white/15 group-hover:text-white/25 transition-colors duration-300 flex-shrink-0 leading-none select-none"
-              style={{ fontSize: 'clamp(1.5rem, 4vw, 3.5rem)' }}
-            >
-              {String(i + 1).padStart(2, '0')}
-            </span>
-
-            <div className="flex flex-col gap-3 pt-0.5">
-              <span
-                className="font-bold uppercase text-white tracking-tight leading-none"
-                style={{ fontSize: 'clamp(1rem, 2vw, 1.6rem)' }}
-              >
-                {group.name}
-              </span>
-              <p
-                className="text-white/55 font-light leading-relaxed"
-                style={{ fontSize: 'clamp(0.8rem, 1.3vw, 0.95rem)' }}
-              >
-                {group.description}
-              </p>
-              <ul className="flex flex-wrap gap-2 mt-1" aria-label={group.name}>
-                {group.tools.map((tool) => (
-                  <li
-                    key={tool}
-                    className="text-xs uppercase tracking-widest font-light text-white/80 px-3 py-1.5 rounded-full border border-white/15 bg-white/[0.03]"
-                  >
-                    {tool}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <h3 className="text-xs uppercase tracking-[0.3em] text-white/55 font-light mb-5">{cat.name[lang]}</h3>
+            <ul className="flex flex-col gap-4">
+              {cat.tools.map((tool, i) => (
+                <ToolMeter key={tool.name} tool={tool} index={i} />
+              ))}
+            </ul>
           </motion.div>
         ))}
       </div>

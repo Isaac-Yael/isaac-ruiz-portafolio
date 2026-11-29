@@ -6,7 +6,6 @@ import { BrandingSection } from './sections/BrandingSection'
 import { DesignSection } from './sections/DesignSection'
 import { AboutSection } from './sections/AboutSection'
 import { SkillsSection } from './sections/SkillsSection'
-import { ServicesSection } from './sections/ServicesSection'
 import { ContactSection } from './sections/ContactSection'
 import { Footer } from './sections/Footer'
 
@@ -45,13 +44,12 @@ export default function App() {
 
       <Navbar />
       <HeroSection />
-      <GallerySection />
       <VideoSection />
       <BrandingSection />
       <DesignSection />
+      <GallerySection />
       <AboutSection />
       <SkillsSection />
-      <ServicesSection />
       <ContactSection />
       <Footer />
     </div>

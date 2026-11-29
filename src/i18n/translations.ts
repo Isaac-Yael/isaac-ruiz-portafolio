@@ -8,7 +8,7 @@
 export type Lang = 'en' | 'es'
 
 export interface TranslationShape {
-  nav: { photo: string; video: string; branding: string; about: string; skills: string; contact: string }
+  nav: { photo: string; video: string; branding: string; design: string; about: string; skills: string; contact: string }
   hero: {
     kicker: string
     titleLine1: string
@@ -42,18 +42,8 @@ export interface TranslationShape {
     kicker: string
     heading: string
     intro: string
-    results: {
-      from: string
-      to: string
-      label: string
-      detail: string
-    }
-    groups: { name: string; description: string; tools: string[] }[]
-  }
-  services: {
-    kicker: string
-    heading: string
-    list: { name: string; description: string }[]
+    results: { from: string; to: string; label: string; detail: string }
+    levels: { expert: string; advanced: string; proficient: string }
   }
   gallery: {
     kicker: string
@@ -84,6 +74,7 @@ export const translations: Record<Lang, TranslationShape> = {
       photo: 'Photography',
       video: 'Video',
       branding: 'Branding',
+      design: 'Design',
       about: 'About',
       skills: 'Skills',
       contact: 'Contact',
@@ -131,75 +122,18 @@ export const translations: Record<Lang, TranslationShape> = {
       kicker: 'Tools & AI',
       heading: 'Skills',
       intro:
-        'I combine professional creative software with generative AI and automation to produce faster, scale content and grow social accounts with measurable results.',
+        'Professional creative software, generative AI and automation to produce faster and grow social accounts.',
       results: {
         from: '0',
         to: '150K+',
         label: 'Followers per account',
         detail: 'Two social media accounts, each grown from zero to over 150K followers.',
       },
-      groups: [
-        {
-          name: 'Generative AI for Creation',
-          description:
-            'Professional use of AI to create and edit video, audio and images — from concept to final piece.',
-          tools: ['Higgsfield', 'ChatGPT', 'Claude'],
-        },
-        {
-          name: 'Video & Motion',
-          description:
-            'Editing, motion graphics and delivery for social media and high-quality formats.',
-          tools: ['CapCut Pro', 'After Effects', 'Media Encoder'],
-        },
-        {
-          name: 'Photo & Design',
-          description:
-            'Retouching, color grading and visual design for photography, branding and digital content.',
-          tools: ['Photoshop', 'Illustrator', 'Lightroom'],
-        },
-        {
-          name: 'Social Media & Automation',
-          description:
-            'Account and multi-account management with automated workflows through Claude MCP and Metricool: planning, scheduling and analytics.',
-          tools: ['Claude MCP', 'Metricool', 'Multi-account'],
-        },
-      ],
-    },
-    services: {
-      kicker: 'How can I help you?',
-      heading: 'Services',
-      list: [
-        {
-          name: 'Photography',
-          description:
-            'Portrait, lifestyle and creative photography with a cinematic approach. Studio and location lighting.',
-        },
-        {
-          name: 'Video Production',
-          description:
-            'Professional video production and editing. Reels, ad spots and content for social media.',
-        },
-        {
-          name: 'Motion Graphics',
-          description:
-            'Animations and motion design that add energy and narrative to brands and digital experiences.',
-        },
-        {
-          name: 'Content Strategy',
-          description:
-            'Social media content planning and development focused on brand identity and measurable results.',
-        },
-        {
-          name: 'Branding & Graphic Design',
-          description:
-            'Complete visual identities — from logos to coherent brand systems for print and digital media.',
-        },
-        {
-          name: 'Creative AI',
-          description:
-            'Implementing AI tools into creative workflows to optimize production and generate high-impact content.',
-        },
-      ],
+      levels: {
+        expert: 'Expert',
+        advanced: 'Advanced',
+        proficient: 'Proficient',
+      },
     },
     gallery: {
       kicker: 'Portfolio',
@@ -229,6 +163,7 @@ export const translations: Record<Lang, TranslationShape> = {
       photo: 'Fotografía',
       video: 'Video',
       branding: 'Branding',
+      design: 'Diseño',
       about: 'About',
       skills: 'Habilidades',
       contact: 'Contacto',
@@ -276,75 +211,18 @@ export const translations: Record<Lang, TranslationShape> = {
       kicker: 'Herramientas & IA',
       heading: 'Habilidades',
       intro:
-        'Combino software creativo profesional con inteligencia artificial generativa y automatización para producir más rápido, escalar contenido y hacer crecer cuentas con resultados medibles.',
+        'Software creativo profesional, IA generativa y automatización para producir más rápido y hacer crecer cuentas.',
       results: {
         from: '0',
         to: '150K+',
         label: 'Seguidores por cuenta',
         detail: 'Dos cuentas de redes sociales, cada una llevada de cero a más de 150 mil seguidores.',
       },
-      groups: [
-        {
-          name: 'IA Generativa para Creación',
-          description:
-            'Uso profesional de IA para crear y editar video, audio e imágenes — del concepto a la pieza final.',
-          tools: ['Higgsfield', 'ChatGPT', 'Claude'],
-        },
-        {
-          name: 'Video & Motion',
-          description:
-            'Edición, motion graphics y exportación para redes sociales y formatos de alta calidad.',
-          tools: ['CapCut Pro', 'After Effects', 'Media Encoder'],
-        },
-        {
-          name: 'Foto & Diseño',
-          description:
-            'Retoque, colorización y diseño visual para fotografía, branding y contenido digital.',
-          tools: ['Photoshop', 'Illustrator', 'Lightroom'],
-        },
-        {
-          name: 'Redes Sociales & Automatización',
-          description:
-            'Manejo de cuentas y multicuentas con flujos automatizados mediante Claude MCP y Metricool: planificación, programación y analítica.',
-          tools: ['Claude MCP', 'Metricool', 'Multicuenta'],
-        },
-      ],
-    },
-    services: {
-      kicker: '¿En qué puedo ayudarte?',
-      heading: 'Servicios',
-      list: [
-        {
-          name: 'Fotografía',
-          description:
-            'Retrato, lifestyle y fotografía creativa con enfoque cinematográfico. Iluminación de estudio y locación.',
-        },
-        {
-          name: 'Producción de Video',
-          description:
-            'Producción y edición de video profesional. Reels, spots publicitarios y contenido para redes sociales.',
-        },
-        {
-          name: 'Motion Graphics',
-          description:
-            'Animaciones y gráficos en movimiento que agregan energía y narrativa a marcas y experiencias digitales.',
-        },
-        {
-          name: 'Estrategia de Contenido',
-          description:
-            'Planificación y desarrollo de contenido para redes sociales con foco en identidad de marca y resultados medibles.',
-        },
-        {
-          name: 'Branding & Diseño Gráfico',
-          description:
-            'Identidades visuales completas — desde logotipos hasta sistemas de marca coherentes para medios impresos y digitales.',
-        },
-        {
-          name: 'Inteligencia Artificial Creativa',
-          description:
-            'Implementación de herramientas de IA en procesos creativos para optimizar producción y generar contenido de alto impacto.',
-        },
-      ],
+      levels: {
+        expert: 'Experto',
+        advanced: 'Avanzado',
+        proficient: 'Competente',
+      },
     },
     gallery: {
       kicker: 'Portafolio',

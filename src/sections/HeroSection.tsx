@@ -95,7 +95,7 @@ export function HeroSection() {
             transition={{ delay: 0.78, duration: 0.6 }}
             className="mt-7 flex items-center gap-6"
           >
-            <a href="#fotografia" className="flex items-center gap-2 text-white/80 hover:text-white font-light text-xs uppercase tracking-widest transition-colors duration-200 group">
+            <a href="#video" className="flex items-center gap-2 text-white/80 hover:text-white font-light text-xs uppercase tracking-widest transition-colors duration-200 group">
               <span>{t.hero.ctaWork}</span>
               <ArrowDown size={13} className="group-hover:translate-y-1 transition-transform duration-200" />
             </a>
