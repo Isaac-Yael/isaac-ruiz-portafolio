@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { skillCategories, type Tool } from '../data/skills'
+import { GradientLine } from '../components/GradientLine'
 import { SectionHeader } from '../components/SectionHeader'
 import { useLanguage } from '../i18n/LanguageContext'
 import { imgUrl } from '../utils/imgUrl'
@@ -85,22 +86,47 @@ export function SkillsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="flex items-end gap-4 pb-1 lg:mb-14"
+          className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-7 lg:mb-14 lg:w-[340px]"
         >
-          <div className="flex items-baseline gap-2 md:gap-3">
-            <span className="font-bold text-white/30 leading-none" style={{ fontSize: 'clamp(1.6rem, 4vw, 2.6rem)' }}>
-              {skills.results.from}
-            </span>
-            <span className="text-white/30 text-lg" aria-hidden="true">→</span>
-            <span className="font-bold text-white leading-none" style={{ fontSize: 'clamp(2.6rem, 8vw, 5rem)' }}>
-              {skills.results.to}
-            </span>
-          </div>
-          <div className="flex flex-col gap-0.5 pb-1 max-w-[190px]">
-            <span className="text-[11px] uppercase tracking-[0.25em] text-white/55 font-light">
+          <div
+            className="absolute pointer-events-none"
+            style={{
+              top: '-40%',
+              right: '-20%',
+              width: '70%',
+              height: '90%',
+              background: 'radial-gradient(ellipse, rgba(6, 182, 212, 0.14) 0%, transparent 70%)',
+              filter: 'blur(30px)',
+            }}
+          />
+          <div className="relative flex flex-col gap-3">
+            {/* Número */}
+            <div className="flex items-baseline gap-3">
+              <span className="text-white/35 font-medium leading-none" style={{ fontSize: 'clamp(1.4rem, 3.5vw, 2rem)' }}>
+                {skills.results.from}
+                <span className="mx-2" aria-hidden="true">→</span>
+              </span>
+              <span
+                className="font-bold leading-[0.9] tracking-tight"
+                style={{
+                  fontSize: 'clamp(3.6rem, 9vw, 5.5rem)',
+                  background: 'linear-gradient(90deg, #ffffff 0%, #A5F3FC 55%, #6EE7B7 100%)',
+                  WebkitBackgroundClip: 'text',
+                  backgroundClip: 'text',
+                  color: 'transparent',
+                }}
+              >
+                {skills.results.to}
+              </span>
+            </div>
+            <div className="max-w-[56px]">
+              <GradientLine thickness={2} />
+            </div>
+            {/* Texto */}
+            <span className="text-xs uppercase tracking-[0.25em] text-white/80 font-medium">
               {skills.results.label}
             </span>
-            <p className="text-white/45 font-light leading-snug text-xs">{skills.results.detail}</p>
+            <p className="text-white/55 font-light leading-relaxed text-sm">{skills.results.detail}</p>
           </div>
         </motion.div>
       </div>
